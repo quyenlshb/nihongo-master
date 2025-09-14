@@ -1,0 +1,88 @@
+📘 Tài liệu yêu cầu xây dựng web/app học từ vựng tiếng Nhật
+________________________________________
+1. Đăng ký & Đăng nhập
+Chức năng:
+•	Cho phép người dùng tạo tài khoản, đăng nhập để lưu và đồng bộ tiến độ học tập.
+Yêu cầu chi tiết:
+•	Phương thức đăng ký:
+o	Email + mật khẩu
+o	Google account
+•	Đồng bộ dữ liệu giữa các thiết bị.
+•	Nếu đăng nhập sai thông tin → thông báo lỗi.
+Luồng người dùng:
+1.	Người dùng mở trang → chọn “Đăng ký” hoặc “Đăng nhập”.
+2.	Điền thông tin hoặc chọn Google.
+3.	Thành công → vào trang chọn khoá học hoặc tạo bộ từ mới.
+________________________________________
+2. Cài đặt & Tuỳ chọn học tập
+Chức năng:
+•	Người học có thể điều chỉnh trải nghiệm học tập.
+Yêu cầu chi tiết:
+•	Chọn hình thức ôn tập mong muốn:
+o	Từ vựng (Kanji + Kana + Nghĩa tiếng Việt)
+o	Luyện nghe phát âm
+•	Chọn số từ học mỗi buổi (5, 10, 20).
+•	Cài đặt nhắc nhở hằng ngày (email/thông báo).
+•	Bật/tắt furigana khi hiển thị kanji.
+________________________________________
+3. Tạo bộ từ vựng thủ công (User-created Courses)
+Chức năng:
+•	Người dùng tự soạn bộ từ riêng.
+Yêu cầu chi tiết:
+•	Thêm từ tiếng Nhật (Kanji/Kana).
+•	Nhập nghĩa tiếng Việt.
+•	Nhập cách đọc (romaji hoặc kana).
+•	Import dữ liệu từ file Excel/CSV.
+•	Bộ từ có thể để riêng tư hoặc chia sẻ công khai.
+________________________________________
+
+5. Phương pháp ghi nhớ & “Trồng cây”
+Chức năng:
+•	Biểu diễn từ vựng như cây cối, giúp học sinh có động lực ôn tập.
+Yêu cầu chi tiết:
+•	Mỗi từ = một hạt giống trong “vườn từ vựng”.
+•	Lần đầu học = gieo hạt.
+•	Ôn đúng nhiều lần = cây lớn dần.
+•	Thành thạo = cây nở hoa.
+•	Lâu không học = cây héo → cần “tưới nước” (ôn lại).
+________________________________________
+6. Các chế độ luyện tập
+Chức năng:
+•	Cung cấp nhiều hình thức học để tránh nhàm chán.
+Yêu cầu chi tiết:
+•	Learn (Học mới): hiển thị từ Kanji/Kana, nghĩa, cách đọc, 
+•	Review (Ôn tập): củng cố các từ đã học.
+•	Difficult Words: tập trung vào các từ hay sai.
+•	Speed Review: quiz nhanh, có timer.
+•	Bài tập cụ thể:
+o	Multiple Choice (chọn đáp án đúng).
+________________________________________
+7. Cá nhân hoá & Theo dõi tiến độ
+Chức năng:
+•	Giúp người học theo dõi quá trình học từ vựng.
+Yêu cầu chi tiết:
+•	Thống kê: số từ đã học, số từ thành thạo, số từ khó.
+•	Hiển thị streak ngày học liên tục.
+•	Biểu đồ tiến độ (ngày/tuần/tháng).
+•	Danh sách “Từ khó” để luyện lại.
+________________________________________
+8. Bảng xếp hạng (Leaderboards)
+Chức năng:
+•	Tạo động lực bằng cạnh tranh giữa người học.
+Yêu cầu chi tiết:
+•	Người học nhận điểm khi học/ôn tập.
+•	Leaderboard theo khoá học: so sánh điểm trong cùng khoá (ví dụ JLPT N5).
+•	Leaderboard nhóm: cho lớp học, bạn bè.
+•	Bộ lọc: Tuần / Tháng / Toàn thời gian.
+•	Hiển thị avatar, tên, điểm, thứ hạng.
+________________________________________
+✅ Hành trình người dùng tổng quát
+1.	Đăng ký & đăng nhập.
+2.	Tuỳ chỉnh cài đặt học tập.
+3.	Chọn khoá học có sẵn (ví dụ JLPT N5, JLPT N4…).
+4.	Hoặc tạo bộ từ mới:
+o	Thủ công (tự nhập)
+5.	Học từ mới với mô hình “trồng cây”.
+6.	Ôn tập qua nhiều chế độ.
+7.	Theo dõi tiến độ học.
+8.	Thi đua trên bảng xếp hạng.
