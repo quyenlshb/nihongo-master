@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(54, 54%, 97%);
+  --foreground: hsl(60, 9%, 15%);
+  --card: hsl(54, 40%, 98%);
+  --card-foreground: hsl(60, 9%, 15%);
+  --popover: hsl(54, 40%, 98%);
+  --popover-foreground: hsl(60, 9%, 15%);
+  --primary: hsl(142, 71%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(27, 35%, 45%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(54, 30%, 92%);
+  --muted-foreground: hsl(60, 9%, 40%);
+  --accent: hsl(43, 89%, 50%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(54, 25%, 88%);
+  --input: hsl(54, 25%, 88%);
+  --ring: hsl(142, 71%, 45%);
+  --chart-1: hsl(142, 71%, 45%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 92%, 56%);
+  --chart-4: hsl(147, 78%, 41%);
+  --chart-5: hsl(341, 75%, 50%);
+  --sidebar: hsl(54, 40%, 98%);
+  --sidebar-foreground: hsl(60, 9%, 15%);
+  --sidebar-primary: hsl(142, 71%, 45%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(43, 89%, 50%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(54, 25%, 88%);
+  --sidebar-ring: hsl(142, 71%, 45%);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 1px 2px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 1px 2px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 2px 4px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 4px 6px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 8px 10px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(60, 9%, 8%);
+  --foreground: hsl(54, 54%, 95%);
+  --card: hsl(60, 9%, 10%);
+  --card-foreground: hsl(54, 54%, 95%);
+  --popover: hsl(60, 9%, 10%);
+  --popover-foreground: hsl(54, 54%, 95%);
+  --primary: hsl(142, 71%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(27, 35%, 35%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(60, 9%, 15%);
+  --muted-foreground: hsl(54, 30%, 70%);
+  --accent: hsl(43, 89%, 45%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(60, 9%, 18%);
+  --input: hsl(60, 9%, 18%);
+  --ring: hsl(142, 71%, 45%);
+  --sidebar: hsl(60, 9%, 10%);
+  --sidebar-foreground: hsl(54, 54%, 95%);
+  --sidebar-primary: hsl(142, 71%, 45%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(43, 89%, 45%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(60, 9%, 18%);
+  --sidebar-ring: hsl(142, 71%, 45%);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 1px 2px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 1px 2px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 2px 4px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 4px 6px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00), 0px 8px 10px -1px hsl(142, 71%, 45% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(142, 71%, 45% / 0.00);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom animations for tree growth */
+@keyframes gentle-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1deg); }
+}
+
+@keyframes grow-in {
+  0% { 
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.8;
+  }
+  100% { 
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bloom {
+  0% { 
+    transform: scale(1);
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: hue-rotate(45deg) brightness(1.2);
+  }
+  100% { 
+    transform: scale(1);
+    filter: hue-rotate(0deg) brightness(1);
+  }
+}
+
+@keyframes wither {
+  0% { 
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  100% { 
+    filter: hue-rotate(-30deg) brightness(0.7) saturate(0.5);
+  }
+}
+
+.tree-animation {
+  animation: gentle-sway 3s ease-in-out infinite;
+}
+
+.tree-grow {
+  animation: grow-in 0.8s ease-out;
+}
+
+.tree-bloom {
+  animation: bloom 2s ease-in-out infinite;
+}
+
+.tree-wither {
+  animation: wither 1s ease-out forwards;
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+/* Japanese text styling */
+.japanese-text {
+  font-family: "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ ProN W3", "Noto Sans JP", "游ゴシック", "Yu Gothic", sans-serif;
+}
+
+/* Quiz animations */
+@keyframes quiz-correct {
+  0% { background-color: transparent; }
+  50% { background-color: hsl(142, 71%, 85%); }
+  100% { background-color: transparent; }
+}
+
+@keyframes quiz-incorrect {
+  0% { background-color: transparent; }
+  50% { background-color: hsl(0, 84%, 85%); }
+  100% { background-color: transparent; }
+}
+
+.quiz-correct {
+  animation: quiz-correct 0.8s ease-out;
+}
+
+.quiz-incorrect {
+  animation: quiz-incorrect 0.8s ease-out;
+}
+
+/* Streak fire animation */
+@keyframes fire-flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  25% { transform: scale(1.05) rotate(2deg); }
+  50% { transform: scale(0.95) rotate(-1deg); }
+  75% { transform: scale(1.02) rotate(1deg); }
+}
+
+.fire-animation {
+  animation: fire-flicker 2s ease-in-out infinite;
+}
