@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
+import type { VocabularyWord, UserWordProgress } from "@shared/schema";
 
 interface TreeProps {
   word: string;
@@ -56,7 +57,40 @@ export default function TreeGarden() {
     retry: false,
   });
 
-  // Sample tree data - in real app this would come from user's word progress
+  const { data: treeData, isLoading: treesLoading } = useQuery<Array<{
+    word: VocabularyWord;
+    progress: UserWordProgress;
+  }>>({
+    queryKey: ["/api/user/trees"],
+    retry: false,
+  });
+
+  // Convert tree data to TreeProps format
+  const generateTreePosition = (index: number, total: number) => {
+    const positions = [
+      { bottom: "4rem", left: "2rem" },
+      { bottom: "6rem", left: "8rem" },
+      { bottom: "2rem", right: "8rem" },
+      { bottom: "5rem", right: "15rem" },
+      { bottom: "4rem", right: "3rem" },
+      { bottom: "8rem", left: "15rem" },
+      { bottom: "3rem", left: "5rem" },
+      { bottom: "7rem", right: "12rem" },
+      { bottom: "5rem", left: "12rem" },
+      { bottom: "2rem", left: "18rem" }
+    ];
+    return positions[index % positions.length];
+  };
+
+  const trees: TreeProps[] = treeData?.map((data, index) => ({
+    word: data.word.kanji || data.word.kana,
+    meaning: data.word.meaning,
+    stage: data.progress.stage,
+    position: generateTreePosition(index, treeData.length),
+    animationDelay: `${(index * 0.5)}s`,
+  })) || [];
+
+  // Fallback sample data for demonstration when no user data exists
   const sampleTrees: TreeProps[] = [
     {
       word: "学校",
@@ -101,6 +135,9 @@ export default function TreeGarden() {
     },
   ];
 
+  const displayTrees = trees.length > 0 ? trees : sampleTrees;
+  const isLoading = statsLoading || treesLoading;
+
   return (
     <Card className="card-hover">
       <CardContent className="p-6">
@@ -119,14 +156,14 @@ export default function TreeGarden() {
           <div className="absolute inset-0 bg-primary/20"></div>
           
           {/* Render trees */}
-          {sampleTrees.map((tree, index) => (
-            <TreeComponent key={index} {...tree} />
+          {displayTrees.map((tree, index) => (
+            <TreeComponent key={`${tree.word}-${index}`} {...tree} />
           ))}
           
           {/* Today's progress indicator */}
           <div className="absolute top-4 right-4 bg-white/90 dark:bg-black/90 px-3 py-2 rounded-lg">
             <div className="text-sm font-semibold text-primary" data-testid="text-daily-progress">
-              Hôm nay: +5 từ mới
+              {isLoading ? "Đang tải..." : `Tổng cộng: ${displayTrees.length} từ`}
             </div>
           </div>
           
@@ -157,25 +194,25 @@ export default function TreeGarden() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
           <div className="text-center">
             <div className="text-2xl font-bold text-yellow-600" data-testid="text-seeds-count">
-              {sampleTrees.filter(t => t.stage === 0).length}
+              {isLoading ? "..." : displayTrees.filter(t => t.stage === 0).length}
             </div>
             <div className="text-xs text-muted-foreground">Hạt giống</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-green-500" data-testid="text-sprouts-count">
-              {sampleTrees.filter(t => t.stage <= 2).length}
+              {isLoading ? "..." : displayTrees.filter(t => t.stage <= 2).length}
             </div>
             <div className="text-xs text-muted-foreground">Mầm non</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-green-700" data-testid="text-trees-count">
-              {sampleTrees.filter(t => t.stage === 3).length}
+              {isLoading ? "..." : displayTrees.filter(t => t.stage === 3).length}
             </div>
             <div className="text-xs text-muted-foreground">Cây to</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-green-800" data-testid="text-flowers-count">
-              {sampleTrees.filter(t => t.stage === 4).length}
+              {isLoading ? "..." : displayTrees.filter(t => t.stage === 4).length}
             </div>
             <div className="text-xs text-muted-foreground">Nở hoa</div>
           </div>

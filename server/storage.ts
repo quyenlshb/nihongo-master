@@ -45,6 +45,10 @@ export interface IStorage {
     currentStreak: number;
     totalScore: number;
   }>;
+  getUserTreeData(userId: string): Promise<Array<{
+    word: VocabularyWord;
+    progress: UserWordProgress;
+  }>>;
   
   // Learning session operations
   createLearningSession(sessionData: InsertLearningSession): Promise<LearningSession>;
@@ -190,6 +194,26 @@ export class DatabaseStorage implements IStorage {
       currentStreak: user?.currentStreak || 0,
       totalScore: user?.totalScore || 0,
     };
+  }
+
+  async getUserTreeData(userId: string): Promise<Array<{
+    word: VocabularyWord;
+    progress: UserWordProgress;
+  }>> {
+    const treeData = await db
+      .select({
+        word: vocabularyWords,
+        progress: userWordProgress,
+      })
+      .from(userWordProgress)
+      .innerJoin(vocabularyWords, eq(userWordProgress.wordId, vocabularyWords.id))
+      .where(eq(userWordProgress.userId, userId))
+      .orderBy(desc(userWordProgress.updatedAt));
+
+    return treeData.map(row => ({
+      word: row.word,
+      progress: row.progress,
+    }));
   }
 
   // Learning session operations

@@ -259,6 +259,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Tree garden data route
+  app.get('/api/user/trees', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const trees = await storage.getUserTreeData(userId);
+      res.json(trees);
+    } catch (error) {
+      console.error("Error fetching user tree data:", error);
+      res.status(500).json({ message: "Failed to fetch user tree data" });
+    }
+  });
+
   // Leaderboard routes
   app.get('/api/leaderboard', async (req, res) => {
     try {
